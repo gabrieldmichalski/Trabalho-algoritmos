@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box; margin: 0; padding: 0;font-family: Arial, sans-serif;
+}
+body {
+    background-color: black;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+h1 {
+    font-size: 4rem;
+}
+
+button {
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+#sequencia {
+    display: flex;
+    gap: 15px;
+}
+
+.tecla {
+    width: 70px;
+    border: 2px solid white;
+    padding: 10px 0;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+.proibida {
+    border-color: red;
+    color: red;
+}
+.vazio {
+    width: 70px;
+}
