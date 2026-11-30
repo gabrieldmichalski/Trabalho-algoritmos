@@ -56,8 +56,7 @@ require "includes/cabecalho.php";
     </p>
 
     <p>
-        Sua missão é descobrir quem roubou o objeto,
-        como o crime foi cometido e onde ele está escondido.
+        Sua missão é achar quem está com o <p style="color: yellow ; font-size: 40px">PATO DOURADO</p>
     </p>
 
     <h3>Configuração da investigação</h3>
