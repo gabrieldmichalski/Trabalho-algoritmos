@@ -1,3 +1,4 @@
+
 const cronometro = document.getElementById("cronometro");
 
 if (cronometro && typeof prazo !== "undefined") {
