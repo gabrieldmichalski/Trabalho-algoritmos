@@ -18,6 +18,12 @@ if ($_SESSION["sala1_etapa"] <= 3) {
     exit;
 }
 
+// Se a sala já foi concluída, vai direto para a Sala 3.
+if (!empty($_SESSION["sala2_concluida"])) {
+    header("Location: sala3/sala3.html");
+    exit;
+}
+
 $mensagem = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -26,11 +32,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     $_SESSION["tentativas"]++;
 
-    if ($resposta === $salas[2]["resposta"]) {
+    if ($resposta === strtoupper($salas[2]["resposta"])) {
 
         $_SESSION["sala2_concluida"] = true;
 
-        header("Location: sala3.php");
+        header("Location: sala3/sala3.html");
         exit;
 
     } else {
@@ -85,39 +91,23 @@ require "includes/cabecalho.php";
 
     <?php endif; ?>
 
-    <?php if (empty($_SESSION["sala2_concluida"])): ?>
+    <form method="POST">
 
-        <form method="POST">
+        <label for="resposta">Digite a palavra:</label>
 
-            <label for="resposta">Digite a palavra:</label>
+        <input
+            type="text"
+            id="resposta"
+            name="resposta"
+            required
+            autocomplete="off"
+        >
 
-            <input
-                type="text"
-                id="resposta"
-                name="resposta"
-                required
-                autocomplete="off"
-            >
+        <button type="submit">
+            ABRIR GAVETA
+        </button>
 
-            <button type="submit">
-                ABRIR GAVETA
-            </button>
-
-        </form>
-
-    <?php else: ?>
-
-        <p>
-            A gaveta está aberta. Vocês encontraram uma
-            fotografia e um bilhete que serão analisados
-            na próxima etapa da investigação.
-        </p>
-
-        <p>
-            Sala 2 concluída! Aguarde a próxima etapa.
-        </p>
-
-    <?php endif; ?>
+    </form>
 
 </main>
 

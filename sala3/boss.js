@@ -1,9 +1,12 @@
+alert('VOCÊ ACHOU O LADRÃO DO PATO, COM O OBJETO DOURADO, MAS ELE ESTÁ TE ATACANDO, REVIDE E EVITE SER MORTO PARA GANHAR O JOGO. CLIQUE E USE AS TECLAS "SDF" PARA MATAR-LO.')
 const vidaElemento = document.querySelector("#vida")
 const vidaJogadorElemento = document.querySelector("#vida-jogador")
 const temporizadorElemento = document.querySelector("#temporizador")
 const botao = document.querySelector("#botao")
 const sequenciaDiv = document.querySelector("#sequencia")
 const mensagem = document.querySelector("#mensagem")
+const imagem = document.createElement("img");
+
 
 const DANO_CLIQUE = 2
 const DANO_TECLA = 5
@@ -121,8 +124,23 @@ const atualizarVida = () => {
 
     if (vida === 0) {
         pararTemporizador()
-        mensagem.innerText = 'tu é o real nego malandro'
+        mensagem.innerText = 'tu é o real nego malandro. Você recuperou o pato dourado, vitória.'
         botao.disabled = true
+
+        if (!document.getElementById('imagemvitoria')) {
+            const imagem = document.createElement('img')
+
+            imagem.id = 'imagemvitoria'
+            imagem.src = 'pato.jpg'
+            imagem.alt = 'Pato Dourado recuperado'
+
+            imagem.style.display = 'block'
+            imagem.style.width = '300px'
+            imagem.style.maxWidth = '90%'
+            imagem.style.margin = '20px auto'
+
+            mensagem.insertAdjacentElement('afterend', imagem)
+        }
     }
 }
 
@@ -133,6 +151,10 @@ const atualizarVidaJogador = () => {
         pararTemporizador()
         mensagem.innerText = 'deitou sem sono'
         botao.disabled = true
+
+        setTimeout(() => {
+            window.location.href = '../index.php'
+        }, 2000)
     }
 }
 
