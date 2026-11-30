@@ -138,6 +138,9 @@ const atualizarVida = () => {
             imagem.style.width = '300px'
             imagem.style.maxWidth = '90%'
             imagem.style.margin = '20px auto'
+            setTimeout(() => {
+            window.location.href = '../index.php'
+        }, 7000)
 
             mensagem.insertAdjacentElement('afterend', imagem)
         }

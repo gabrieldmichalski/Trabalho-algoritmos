@@ -22,10 +22,13 @@ if (cronometro && typeof prazo !== "undefined") {
             const aviso = document.createElement("p");
 
             aviso.textContent = "O tempo da investigação acabou!";
+            
 
             document.querySelector("main").appendChild(aviso);
 
-            return;
+           setTimeout(() => {
+            window.location.href = '../index.php'
+        }, 2000)
 
         }
 
